@@ -1,87 +1,213 @@
-/* js/navbar.js */
+/* js/navbar.js — Unified Navigation, Auth Redirects, Sidebars & Settings */
+
+function getPathBase() {
+    const path = window.location.pathname.replace(/\\/g, '/');
+    if (path.includes('/pages/dashboard/') || path.includes('/pages/about/')) {
+        return '../../';
+    }
+    if (path.includes('/pages/')) {
+        return '../';
+    }
+    return '';
+}
+
+function getDashboardUrl(userRole) {
+    const base = getPathBase();
+    if (!userRole) return `${base}login.html`;
+    const path = window.location.pathname.replace(/\\/g, '/');
+    if (path.includes('/pages/dashboard/')) {
+        return `${userRole}.html`;
+    }
+    return `${base}pages/dashboard/${userRole}.html`;
+}
+
+function getHomeUrl() {
+    return `${getPathBase()}index.html`;
+}
+
+function getLoginUrl() {
+    return `${getPathBase()}login.html`;
+}
+
+function applySavedTheme() {
+    const isDark = localStorage.getItem('portalDarkMode') === 'true';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.body.classList.toggle('dark-mode', isDark);
+}
+
+function toggleDarkMode(checkbox) {
+    const enabled = checkbox.checked;
+    localStorage.setItem('portalDarkMode', enabled ? 'true' : 'false');
+    document.documentElement.classList.toggle('dark', enabled);
+    document.body.classList.toggle('dark-mode', enabled);
+    if (checkbox.nextElementSibling) {
+        checkbox.nextElementSibling.textContent = enabled ? 'On' : 'Off';
+    }
+}
+
+function openSidebarDrawer() {
+    const sidebar = document.getElementById('portal-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (sidebar) sidebar.classList.remove('-translate-x-full');
+    if (backdrop) backdrop.removeAttribute('hidden');
+}
+
+function closeSidebarDrawer() {
+    const sidebar = document.getElementById('portal-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (sidebar) sidebar.classList.add('-translate-x-full');
+    if (backdrop) backdrop.setAttribute('hidden', '');
+}
 
 function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('sidebarOverlay').classList.toggle('active');
+    const sidebar = document.getElementById('portal-sidebar');
+    if (!sidebar) return;
+    if (sidebar.classList.contains('-translate-x-full')) {
+        openSidebarDrawer();
+    } else {
+        closeSidebarDrawer();
+    }
 }
 
 function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebarOverlay').classList.remove('active');
+    closeSidebarDrawer();
 }
 
-function toggleSubMenu(subId) {
-    document.getElementById(subId).classList.toggle('show');
-}
-
-// Global Settings Function (Works on ALL pages)
 function openSettings() {
-    const isLoggedIn = sessionStorage.getItem("isLoggedIn");
-    const modal = document.createElement('div');
-    modal.style.cssText = "position:fixed; bottom:0; left:0; width:100%; background:white; padding:30px; border-radius:20px 20px 0 0; box-shadow:0 -5px 20px rgba(0,0,0,0.3); z-index:5000; animation: fadeInUp 0.3s forwards;";
-    
-    let content = `<h3>Settings</h3><hr style='margin:10px 0; border:0; border-top:1px solid #eee;'>`;
-    content += `<div style='padding:10px 0; display:flex; justify-content:space-between;'><span>App Version</span><span style='color:#aaa;'>v1.0.0</span></div>`;
-    content += `<div style='padding:10px 0; display:flex; justify-content:space-between;'><span>Dark Mode</span><span style='color:#aaa;'>Coming Soon</span></div>`;
-    
-    if(isLoggedIn) {
-        // Calculate correct path back to home based on current location
-        const path = window.location.pathname;
-        let homeLink = "index.html";
-        if(path.includes("/pages/dashboard/") || path.includes("/pages/about/")) {
-            homeLink = "../../index.html";
-        } else if (path.includes("/pages/")) {
-            homeLink = "../index.html";
-        }
+    closeSidebarDrawer();
 
-        content += `<button onclick="sessionStorage.clear(); window.location.href='${homeLink}';" style='width:100%; padding:15px; background:#ffebee; color:#d32f2f; border:none; border-radius:10px; margin-top:15px; font-weight:bold;'><i class="fa-solid fa-power-off"></i> Logout</button>`;
+    const existing = document.getElementById('globalSettingsModal');
+    if (existing) existing.remove();
+
+    const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+    const isDark = localStorage.getItem('portalDarkMode') === 'true';
+    const userName = sessionStorage.getItem('userName') || 'Guest';
+    const userRole = sessionStorage.getItem('userRole') || '';
+
+    const overlay = document.createElement('div');
+    overlay.id = 'globalSettingsModal';
+    overlay.className = 'fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-4';
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.remove();
+    });
+
+    const card = document.createElement('div');
+    card.className = 'w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-xl scale-in';
+
+    let html = `
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary">settings</span>
+          <h3 class="font-headline text-title-lg text-primary">Portal Settings</h3>
+        </div>
+        <button type="button" id="closeSettingsX" aria-label="Close settings" class="p-1 rounded text-outline hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3 text-body-md">
+        <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+          <span class="text-on-surface-variant">Account Status</span>
+          <span class="font-semibold text-on-surface">${isLoggedIn ? `${userName} (${userRole})` : 'Public Guest'}</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+          <span class="text-on-surface-variant">Theme (Dark Mode)</span>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="darkModeSwitch" ${isDark ? 'checked' : ''} class="rounded text-secondary focus:ring-secondary cursor-pointer">
+            <span class="font-label text-label-md text-on-surface">${isDark ? 'On' : 'Off'}</span>
+          </label>
+        </div>
+        <div class="flex items-center justify-between py-2">
+          <span class="text-on-surface-variant">Portal Version</span>
+          <span class="font-mono text-mono-md text-outline">v2.0.0 • KKCEM</span>
+        </div>
+      </div>
+      <div class="mt-5 flex flex-col gap-2">
+    `;
+
+    if (isLoggedIn) {
+        html += `<button type="button" id="settingsLogoutBtn" class="w-full py-2.5 px-4 rounded bg-error-container text-on-error-container hover:opacity-90 font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-title-md">logout</span> Logout</button>`;
     }
-    
-    content += `<button onclick="this.parentElement.remove()" style='margin-top:10px; width:100%; padding:10px; border:none; background:#f5f5f5; border-radius:10px;'>Close</button>`;
-    modal.innerHTML = content;
-    document.body.appendChild(modal);
+
+    html += `<button type="button" id="settingsCloseBtn" class="w-full py-2.5 px-4 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-label text-label-lg cursor-pointer">Close</button></div>`;
+
+    card.innerHTML = html;
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+
+    card.querySelector('#closeSettingsX')?.addEventListener('click', () => overlay.remove());
+    card.querySelector('#settingsCloseBtn')?.addEventListener('click', () => overlay.remove());
+    card.querySelector('#darkModeSwitch')?.addEventListener('change', (e) => toggleDarkMode(e.target));
+    card.querySelector('#settingsLogoutBtn')?.addEventListener('click', () => {
+        sessionStorage.clear();
+        window.location.href = getHomeUrl();
+    });
 }
 
-// Run on Load
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. Highlight Active Link
-    const currentPath = window.location.pathname;
-    const links = document.querySelectorAll('.menu_list a');
-    links.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').includes(currentPath.split('/').pop())) {
-            link.classList.add('active');
-            const parent = link.closest('.sub_menu');
-            if(parent) parent.classList.add('show');
+document.addEventListener('DOMContentLoaded', () => {
+    applySavedTheme();
+
+    // Mobile public nav drawer
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', () => {
+            const isOpen = !mobileNav.hasAttribute('hidden');
+            if (isOpen) {
+                mobileNav.setAttribute('hidden', '');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+            } else {
+                mobileNav.removeAttribute('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    }
+
+    // Portal sidebar drawer bindings
+    document.getElementById('open-sidebar-btn')?.addEventListener('click', openSidebarDrawer);
+    document.getElementById('close-sidebar-btn')?.addEventListener('click', closeSidebarDrawer);
+    document.getElementById('sidebar-backdrop')?.addEventListener('click', closeSidebarDrawer);
+
+    // Highlight active public nav link
+    const currentPath = window.location.pathname.replace(/\\/g, '/');
+    let currentFile = currentPath.split('/').pop();
+    if (!currentFile) currentFile = 'index.html';
+
+    document.querySelectorAll('.public-nav-link').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        const hrefFile = href.split('/').pop().split('#')[0];
+        const isActive = hrefFile && hrefFile === currentFile && !href.includes('#');
+        if (isActive) {
+            link.classList.add('bg-primary', 'text-on-primary');
+            link.classList.remove('text-on-surface', 'hover:bg-surface-container-low');
         }
     });
 
-    // 2. Auth Check (Change Login -> Dashboard)
-    const isLoggedIn = sessionStorage.getItem("isLoggedIn");
-    const userRole = sessionStorage.getItem("userRole");
+    // Auth Check: change Login button to Dashboard button when logged in
+    const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+    const userRole = sessionStorage.getItem('userRole');
     const navBtn = document.querySelector('.nav_login_btn');
 
-    if (navBtn && isLoggedIn === "true") {
-        navBtn.innerHTML = `Dashboard <i class="fa-solid fa-gauge"></i>`;
-        navBtn.style.background = "#e0e7ff";
-        navBtn.style.color = "#3730a3";
-        navBtn.href = "#";
+    if (navBtn && isLoggedIn && userRole) {
+        const dashUrl = getDashboardUrl(userRole);
+        navBtn.innerHTML = `<span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span>Dashboard</span>`;
+        navBtn.href = dashUrl;
         navBtn.onclick = (e) => {
             e.preventDefault();
-            // Intelligent Path Calculation
-            if (currentPath.includes("/pages/dashboard/")) {
-                return; // Already here
-            } else if (currentPath.includes("/pages/")) {
-                window.location.href = `dashboard/${userRole}.html`; // From Announcements/About
-            } else {
-                window.location.href = `pages/dashboard/${userRole}.html`; // From Home
+            if (!currentPath.includes('/pages/dashboard/')) {
+                window.location.href = dashUrl;
             }
         };
+
+        document.querySelectorAll('.hero_portal_link').forEach((el) => {
+            el.href = dashUrl;
+        });
     }
 });
 
-// Export globally
 window.toggleSidebar = toggleSidebar;
 window.closeSidebar = closeSidebar;
-window.toggleSubMenu = toggleSubMenu;
 window.openSettings = openSettings;
+window.toggleDarkMode = toggleDarkMode;
+window.getDashboardUrl = getDashboardUrl;
+window.getHomeUrl = getHomeUrl;
+window.getLoginUrl = getLoginUrl;

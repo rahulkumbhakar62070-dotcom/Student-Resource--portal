@@ -1,98 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academics | KKCEM</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-    <link rel="stylesheet" href="../../css/main.css">
-    <link rel="stylesheet" href="../../css/navbar.css">
-    <style>
-        .page_content { max-width: 900px; margin: 100px auto 40px auto; padding: 20px; }
-        .page_title { color: white; text-align: center; font-size: 2.2rem; margin-bottom: 40px; text-shadow: 0 4px 10px rgba(0,0,0,0.5); font-weight: 700; }
-        .dept_card { background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border-left: 6px solid var(--primary-green); backdrop-filter: blur(5px); animation: fadeInUp 0.5s ease forwards; }
-        .dept_card h2 { color: var(--primary-green); font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        .dept_list { list-style: none; padding: 0; }
-        .dept_list li { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #ddd; }
-        .dept_list li:last-child { border-bottom: none; margin-bottom: 0; }
-        .dept_name { font-size: 1.1rem; font-weight: 600; color: #333; display: block; margin-bottom: 5px; }
-        .dept_desc { font-size: 0.9rem; color: #666; margin-bottom: 8px; display: block; }
-        .seats_badge { background: #e8f5e9; color: var(--primary-green); padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; display: inline-block; border: 1px solid #c8e6c9; }
-        .eligibility_box { background: #fff3e0; padding: 15px; border-radius: 8px; font-size: 0.9rem; color: #e65100; border: 1px solid #ffe0b2; margin-top: 10px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academics — College Campus (KKCEM)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../js/theme-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/navbar.css">
 </head>
-<body>
-    <video autoplay loop muted playsinline class="back-video"><source src="../../assets/images/background.mp4" type="video/mp4"></video>
-    <div class="video_overlay"></div>
 
-    <header class="top_header">
-        <div class="header_left">
-            <div class="menu_toggle_btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></div>
-            <div style="display: flex; align-items: center; gap: 10px;"><i class="fa-solid fa-graduation-cap" style="color:white;"></i><div class="portal_title">Academics</div></div>
+<body class="text-on-surface font-body min-h-screen flex flex-col">
+
+  <video autoplay loop muted playsinline class="back-video">
+    <source src="../../assets/images/background.mp4" type="video/mp4">
+  </video>
+  <div class="video_overlay"></div>
+
+  <div class="bg-primary text-on-primary">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="mailto:admission@kkcemdhanbad.ac.in"
+          class="inline-flex items-center gap-1.5 text-body-sm text-on-primary/90 hover:text-on-primary"><span
+            class="material-symbols-outlined text-body-md">mail</span><span>info@kkcem.edu.in</span></a>
+        <a href="tel:7091193041"
+          class="inline-flex items-center gap-1.5 text-body-sm text-on-primary/90 hover:text-on-primary tabular-nums"><span
+            class="material-symbols-outlined text-body-md">call</span><span>+91 7091193041</span></a>
+      </div>
+      <div class="flex items-center gap-3 text-body-sm">
+        <a href="../../login.html?role=student" class="text-on-primary/90 hover:text-on-primary">Student Login</a>
+        <span class="text-on-primary/40">|</span>
+        <a href="../../login.html?role=teacher" class="text-on-primary/90 hover:text-on-primary">Faculty Login</a>
+        <span class="text-on-primary/40">|</span>
+        <a href="../../login.html?role=admin" class="text-on-primary/90 hover:text-on-primary">Admin Login</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-4">
+      <a href="../../index.html" class="flex items-center gap-2.5 min-w-0">
+        <img src="../../assets/images/logo.png" alt="KKCEM Crest"
+          class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0 bg-white">
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md lg:text-title-lg text-primary leading-tight">College Campus</span>
+          <span class="font-body text-body-sm text-on-surface-variant leading-tight truncate">K. K. College of
+            Engineering &amp; Management</span>
         </div>
-        <div class="header_right"><a href="../../login.html" class="nav_login_btn">Login <i class="fa-solid fa-arrow-right"></i></a></div>
-    </header>
+      </a>
 
-    <div class="sidebar_overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar_header"><h3>KKCEM Portal</h3><div class="menu_toggle_btn" onclick="closeSidebar()"><i class="fa-solid fa-times"></i></div></div>
-        <ul class="menu_list">
-            <li><a href="../../index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-            <li><a href="#" onclick="toggleSubMenu('aboutSub')"><i class="fa-solid fa-landmark"></i> About <i class="fa-solid fa-chevron-down"></i></a>
-                <ul class="sub_menu show" id="aboutSub">
-                    <li><a href="academics.html" class="active" style="color:var(--accent-gold);">Academics</a></li>
-                    <li><a href="admissions.html">Admissions</a></li>
-                    <li><a href="placements.html">Placements</a></li>
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../../index.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Home</a>
+        <a href="academics.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Academics</a>
+        <a href="admissions.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Admissions</a>
+        <a href="placements.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Placements</a>
+        <a href="../../library.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Library</a>
+        <a href="../announcements.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Notices</a>
+        <a href="../scholarship.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Scholarships</a>
+        <a href="contact.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Contact</a>
+      </nav>
 
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openSettings()" aria-label="Portal settings"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg">settings</span>
+        </button>
+        <a href="../../login.html"
+          class="nav_login_btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors">
+          <span>Portal Login</span>
+          <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg">menu</span>
+        </button>
+      </div>
+    </div>
 
-<li><a href="../../library.html">Library</a></li> 
+    <nav id="mobile-nav"
+      class="lg:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-4 flex flex-col gap-1"
+      hidden>
+      <a href="../../index.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Home</a>
+      <a href="academics.html"
+        class="px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-md">Academics</a>
+      <a href="admissions.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Admissions</a>
+      <a href="placements.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Placements</a>
+      <a href="../../library.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Library</a>
+      <a href="../announcements.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Notices</a>
+      <a href="../../login.html"
+        class="px-3.5 py-2 rounded bg-secondary text-on-secondary text-center font-label text-label-md mt-2">Portal
+        Login</a>
+    </nav>
+  </header>
 
-                </ul>
-            </li>
-            <li><a href="../../pages/announcements.html"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
-            <li><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact</a></li>
-            <li><a href="https://jutranchi.ac.in/?page_id=1113" target="_blank"><i class="fa-solid fa-university"></i> JUT Notices</a></li>
-            <li><a href="../../pages/scholarship.html"><i class="fa-solid fa-hand-holding-dollar"></i> Scholarships</a></li>
-            <li><a href="#" onclick="openSettings()"><i class="fa-solid fa-gear"></i> Settings</a></li>
+  <section class="bg-surface-container-low/85 backdrop-blur-sm border-b border-outline-variant">
+    <div
+      class="max-w-5xl mx-auto px-gutter-md lg:px-page-margin py-8 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span
+          class="inline-flex items-center px-3 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm mb-2">AICTE
+          Approved • Affiliated to JUT Ranchi • ISO 9001:2015</span>
+        <h1 class="font-display text-display-md-mobile lg:text-display-md text-primary">Academic Programs &amp; Vision
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant">Undergraduate B.Tech &amp; Polytechnic Diploma
+          programs offered at KKCEM Dhanbad.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://www.kkcemdhanbad.ac.in/images/aicte.pdf" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded bg-surface-container-lowest border border-outline-variant hover:border-secondary font-label text-label-md text-primary">AICTE
+          Approval ↗</a>
+        <a href="https://www.kkcemdhanbad.ac.in/JUT.aspx" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded bg-surface-container-lowest border border-outline-variant hover:border-secondary font-label text-label-md text-primary">JUT
+          Approval ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-page-margin py-8 flex flex-col gap-6">
+    <section
+      class="bg-surface-container-lowest border border-outline-variant border-l-4 border-l-secondary rounded-md p-6 shadow-sm flex flex-col gap-4">
+      <div class="flex items-center gap-2.5 border-b border-outline-variant pb-3">
+        <span class="material-symbols-outlined text-secondary">menu_book</span>
+        <h2 class="font-headline text-headline-md text-primary">Undergraduate (B.Tech)</h2>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant">4-year full-time degrees affiliated with
+        <strong>Jharkhand University of Technology (JUT)</strong>.
+      </p>
+      <div class="divide-y divide-outline-variant">
+        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Mechanical Engineering</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Mechanics, manufacturing, design, thermal
+              sciences.</p>
+          </div>
+          <span
+            class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">120
+            Seats</span>
+        </div>
+        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Civil Engineering</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Construction, infrastructure, structural design.
+            </p>
+          </div>
+          <span
+            class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">120
+            Seats</span>
+        </div>
+        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Electrical Engineering</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Power systems, machines, control systems.</p>
+          </div>
+          <span
+            class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">60
+            Seats</span>
+        </div>
+        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Electronics &amp; Communication (ECE)</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Signal processing, VLSI, communication.</p>
+          </div>
+          <span
+            class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">60
+            Seats</span>
+        </div>
+        <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Computer Science &amp; Engineering (CSE)</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Programming, algorithms, software systems.</p>
+          </div>
+          <span
+            class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">60
+            Seats</span>
+        </div>
+      </div>
+      <div class="p-4 rounded bg-warning-container text-on-warning-container font-body text-body-md">
+        <strong>Eligibility:</strong> 10+2 with PCM (45% Gen / 40% Reserved) + Entrance Test.
+      </div>
+    </section>
+
+    <section
+      class="bg-surface-container-lowest border border-outline-variant border-l-4 border-l-primary rounded-md p-6 shadow-sm flex flex-col gap-4">
+      <div class="flex items-center gap-2.5 border-b border-outline-variant pb-3">
+        <span class="material-symbols-outlined text-primary">workspace_premium</span>
+        <h2 class="font-headline text-headline-md text-primary">Diploma (Polytechnic)</h2>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-title text-title-md text-on-surface">Diploma in Mechanical Engineering</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">3-year vocational program (2nd Shift).</p>
+        </div>
+        <span
+          class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">3
+          Years</span>
+      </div>
+      <div class="p-4 rounded bg-surface-container-low text-on-surface font-body text-body-md">
+        <strong>Eligibility:</strong> SSC pass with relevant vocational/ITI qualifications.
+      </div>
+    </section>
+
+    <!-- Vision & Mission from kkcemdhanbad.ac.in -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div
+        class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+          <span class="material-symbols-outlined text-secondary">visibility</span>
+          <h2 class="font-headline text-title-lg text-primary">Our Vision</h2>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant leading-relaxed">
+          K. K. College of Engineering &amp; Management envisages becoming a world-class centre of learning in
+          engineering, technology, management, and applied sciences embedded with human values — blending science,
+          engineering, and technology with ethical and professional excellence.
+        </p>
+      </div>
+      <div
+        class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+          <span class="material-symbols-outlined text-secondary">flag</span>
+          <h2 class="font-headline text-title-lg text-primary">Our Mission</h2>
+        </div>
+        <ul class="list-disc pl-5 font-body text-body-md text-on-surface-variant flex flex-col gap-1.5">
+          <li>Produce quality engineers through state-of-the-art engineering education.</li>
+          <li>Foster creativity, applied research, and responsible public service.</li>
+          <li>Provide "Technical Education for All" and curb regional brain drain (K. K. Group, Est. 1993).</li>
         </ul>
-    </div>
+      </div>
+    </section>
+  </main>
 
-    <div class="page_content">
-        <h1 class="page_title">Academic Programs</h1>
-        <div class="dept_card">
-            <h2><i class="fa-solid fa-book-open"></i> Undergraduate (B.Tech)</h2>
-            <p style="margin-bottom: 20px; color: #555;">4-year full-time degrees affiliated with <strong>Jharkhand University of Technology (JUT)</strong>.</p>
-            <ul class="dept_list">
-                <li><span class="dept_name">Mechanical Engineering</span><span class="dept_desc">Mechanics, manufacturing, design, thermal sciences.</span><span class="seats_badge">120 Seats</span></li>
-                <li><span class="dept_name">Civil Engineering</span><span class="dept_desc">Construction, infrastructure, structural design.</span><span class="seats_badge">120 Seats</span></li>
-                <li><span class="dept_name">Electrical Engineering</span><span class="dept_desc">Power systems, machines, control systems.</span><span class="seats_badge">60 Seats</span></li>
-                <li><span class="dept_name">Electronics & Communication (ECE)</span><span class="dept_desc">Signal processing, VLSI, communication.</span><span class="seats_badge">60 Seats</span></li>
-                <li><span class="dept_name">Computer Science (CSE)</span><span class="dept_desc">Programming, algorithms, software systems.</span><span class="seats_badge">60 Seats</span></li>
-            </ul>
-            <div class="eligibility_box"><strong><i class="fa-solid fa-circle-info"></i> Eligibility:</strong> 10+2 with PCM (45% Gen / 40% Reserved) + Entrance Test.</div>
-        </div>
-        <div class="dept_card" style="border-left-color: var(--accent-gold);">
-            <h2><i class="fa-solid fa-certificate"></i> Diploma (Polytechnic)</h2>
-            <ul class="dept_list">
-                <li><span class="dept_name">Diploma in Mechanical Engineering</span><span class="dept_desc">3-year vocational program (2nd Shift).</span><span class="seats_badge" style="background: #fff8e1; color: #f57f17; border-color: #ffe082;">3 Years</span></li>
-            </ul>
-            <div class="eligibility_box" style="color: #f57f17; background: #fff8e1; border-color: #ffe082;"><strong><i class="fa-solid fa-circle-info"></i> Eligibility:</strong> SSC pass with relevant vocational/ITI qualifications.</div>
-        </div>
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-wrap items-center justify-between gap-2 text-body-sm text-on-primary/80">
+      <span>© 2026 College Campus — K. K. College of Engineering and Management, Dhanbad.</span>
+      <a href="../../index.html" class="hover:text-on-primary">Back to Home</a>
     </div>
+  </footer>
 
-    <script src="../../js/navbar.js"></script>
-    <script>
-        function openSettings() {
-            const isLoggedIn = sessionStorage.getItem("isLoggedIn");
-            const modal = document.createElement('div');
-            modal.style.cssText = "position:fixed; bottom:0; left:0; width:100%; background:white; padding:30px; border-radius:20px 20px 0 0; box-shadow:0 -5px 20px rgba(0,0,0,0.3); z-index:5000; animation: fadeInUp 0.3s forwards;";
-            let content = `<h3>Settings</h3><hr style='margin:10px 0; border:0; border-top:1px solid #eee;'><div style='padding:10px 0; display:flex; justify-content:space-between;'><span>Dark Mode</span><span style='color:#aaa;'>Coming Soon</span></div>`;
-            if(isLoggedIn) content += `<button onclick="sessionStorage.clear(); window.location.href='../../index.html';" style='width:100%; padding:15px; background:#ffebee; color:#d32f2f; border:none; border-radius:10px; margin-top:15px; font-weight:bold;'>Logout</button>`;
-            content += `<button onclick="this.parentElement.remove()" style='margin-top:10px; width:100%; padding:10px; border:none; background:#f5f5f5; border-radius:10px;'>Close</button>`;
-            modal.innerHTML = content;
-            document.body.appendChild(modal);
-        }
-    </script>
+  <script src="../../js/navbar.js"></script>
 </body>
+
 </html>

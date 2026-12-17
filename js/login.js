@@ -153,71 +153,112 @@ function toTitleCase(str) {
    3. UI INTERACTION (Tabs, Toggles)
    ========================================= */
 
-// Switch between Student, Teacher, and Admin views
-function switchTab(role) {
-    userRole = role;
-    
-    // Elements
-    const tabStudent = document.getElementById('tabStudent');
-    const tabTeacher = document.getElementById('tabTeacher');
-    const tabsContainer = document.getElementById('standardTabs');
-    const loginTitle = document.getElementById('loginTitle');
-    const loginSubText = document.getElementById('loginSubText');
-    const userInput = document.getElementById('usernameInput');
-    const passInput = document.getElementById('passwordInput');
-    const adminBtn = document.getElementById('adminToggleBtn');
-
-    // Reset Input Fields
-    userInput.value = "";
-    passInput.value = "";
-
-    // Default Visibility
-    tabsContainer.classList.remove('hidden');
-    adminBtn.innerText = "Admin? Log in here";
-
-    if (role === 'student') {
-        tabStudent.classList.add('active');
-        tabTeacher.classList.remove('active');
-        loginTitle.innerText = "Student Login";
-        loginSubText.innerText = "Enter Reg No. & DOB (DDMMYYYY)";
-        userInput.placeholder = "Registration Number";
-        passInput.placeholder = "Date of Birth (e.g. 21092005)";
-    } 
-    else if (role === 'teacher') {
-        tabTeacher.classList.add('active');
-        tabStudent.classList.remove('active');
-        loginTitle.innerText = "Teacher Login";
-        loginSubText.innerText = "Enter Name/ID & Subject Code";
-        userInput.placeholder = "Teacher Name (ID)";
-        passInput.placeholder = "Subject Code (Password)";
-    } 
-    else if (role === 'admin') {
-        tabsContainer.classList.add('hidden'); // Hide tabs in admin mode
-        loginTitle.innerText = "Admin Access";
-        loginSubText.innerText = "System Administrator Only";
-        userInput.placeholder = "Admin Username";
-        passInput.placeholder = "Admin Password";
-        adminBtn.innerText = "Back to Student/Teacher Login";
+function showLoginError(msg) {
+    const errEl = document.getElementById('loginError');
+    const errText = document.getElementById('loginErrorText');
+    if (errEl) {
+        if (errText) errText.textContent = msg;
+        errEl.removeAttribute('hidden');
     }
 }
 
-// Event Listener for Admin Toggle Button
-document.getElementById('adminToggleBtn').addEventListener('click', (e) => {
-    e.preventDefault();
-    if (userRole === 'admin') {
-        switchTab('student');
+function hideLoginError() {
+    const errEl = document.getElementById('loginError');
+    if (errEl) errEl.setAttribute('hidden', '');
+}
+
+function setTabActive(btn, active) {
+    if (!btn) return;
+    if (active) {
+        btn.classList.add('bg-secondary', 'text-on-secondary');
+        btn.classList.remove('text-on-surface-variant');
     } else {
-        switchTab('admin');
+        btn.classList.remove('bg-secondary', 'text-on-secondary');
+        btn.classList.add('text-on-surface-variant');
     }
+}
+
+// Switch between Student, Teacher, and Admin views
+function switchTab(role) {
+    if (!['student', 'teacher', 'admin'].includes(role)) role = 'student';
+    userRole = role;
+
+    const tabStudent = document.getElementById('tabStudent');
+    const tabTeacher = document.getElementById('tabTeacher');
+    const tabAdmin = document.getElementById('tabAdmin');
+    const roleBadge = document.getElementById('roleBadge');
+    const loginTitle = document.getElementById('loginTitle');
+    const loginSubText = document.getElementById('loginSubText');
+    const userLabel = document.getElementById('userLabel');
+    const passLabel = document.getElementById('passLabel');
+    const userInput = document.getElementById('usernameInput');
+    const passInput = document.getElementById('passwordInput');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const adminBtn = document.getElementById('adminToggleBtn');
+
+    userInput.value = "";
+    passInput.value = "";
+    hideLoginError();
+
+    setTabActive(tabStudent, role === 'student');
+    setTabActive(tabTeacher, role === 'teacher');
+    setTabActive(tabAdmin, role === 'admin');
+
+    if (role === 'student') {
+        if (roleBadge) {
+            roleBadge.textContent = "Student Portal";
+            roleBadge.className = "inline-flex items-center px-3 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm";
+        }
+        loginTitle.innerText = "Student Sign In";
+        loginSubText.innerText = "Access notes, PYQs, assignments, and semester results.";
+        if (userLabel) userLabel.innerText = "Registration Number";
+        if (passLabel) passLabel.innerText = "Date of Birth (DDMMYYYY)";
+        userInput.placeholder = "e.g. 24032440043";
+        passInput.placeholder = "e.g. 21092005";
+        if (submitBtnText) submitBtnText.innerText = "Sign In to Student Portal";
+        if (adminBtn) adminBtn.innerText = "Admin? Log in here";
+    }
+    else if (role === 'teacher') {
+        if (roleBadge) {
+            roleBadge.textContent = "Faculty Portal";
+            roleBadge.className = "inline-flex items-center px-3 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm";
+        }
+        loginTitle.innerText = "Faculty Sign In";
+        loginSubText.innerText = "Upload study materials, publish notices, and manage classes.";
+        if (userLabel) userLabel.innerText = "Faculty Name (ID)";
+        if (passLabel) passLabel.innerText = "Subject Code (Password)";
+        userInput.placeholder = "e.g. Rajnish Kumar";
+        passInput.placeholder = "e.g. CSE301";
+        if (submitBtnText) submitBtnText.innerText = "Sign In to Faculty Portal";
+        if (adminBtn) adminBtn.innerText = "Admin? Log in here";
+    }
+    else if (role === 'admin') {
+        if (roleBadge) {
+            roleBadge.textContent = "Admin Portal";
+            roleBadge.className = "inline-flex items-center px-3 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm";
+        }
+        loginTitle.innerText = "Administrator Sign In";
+        loginSubText.innerText = "Manage campus announcements, notices, and academic resources.";
+        if (userLabel) userLabel.innerText = "Admin Username";
+        if (passLabel) passLabel.innerText = "Admin Password";
+        userInput.placeholder = "e.g. Sourav Kumar Shaw";
+        passInput.placeholder = "Enter admin password";
+        if (submitBtnText) submitBtnText.innerText = "Sign In to Admin Panel";
+        if (adminBtn) adminBtn.innerText = "Back to Student Login";
+    }
+}
+
+document.getElementById('adminToggleBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    switchTab(userRole === 'admin' ? 'student' : 'admin');
 });
 
-// Event Listener for Eye Icon (Show/Hide Password)
-document.getElementById('togglePassword').addEventListener('click', function() {
+document.getElementById('togglePassword')?.addEventListener('click', function() {
     const input = document.getElementById('passwordInput');
-    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
-    input.setAttribute('type', type);
-    this.classList.toggle('fa-eye');
-    this.classList.toggle('fa-eye-slash');
+    const icon = document.getElementById('togglePasswordIcon');
+    const isPassword = input.getAttribute('type') === 'password';
+    input.setAttribute('type', isPassword ? 'text' : 'password');
+    if (icon) icon.textContent = isPassword ? 'visibility_off' : 'visibility';
 });
 
 
@@ -225,54 +266,60 @@ document.getElementById('togglePassword').addEventListener('click', function() {
    4. LOGIN AUTHENTICATION LOGIC
    ========================================= */
 
-document.getElementById('loginForm').addEventListener('submit', (e) => {
+function findCaseInsensitiveKey(db, inputKey) {
+    const normalized = inputKey.trim().toLowerCase();
+    return Object.keys(db).find(k => k.toLowerCase() === normalized) || null;
+}
+
+['usernameInput', 'passwordInput'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', hideLoginError);
+});
+
+document.getElementById('loginForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    
-    // Get trimmed values
+
     const user = document.getElementById('usernameInput').value.trim();
     const pass = document.getElementById('passwordInput').value.trim();
-    
+
+    if (!user || !pass) {
+        showLoginError("Please enter both your ID/username and password.");
+        return;
+    }
+
     let isValid = false;
     let loggedInName = "";
+    let canonicalId = user;
 
-    // --- CHECK STUDENT ---
     if (userRole === 'student') {
-        // user = RegNo, pass = DOB
         if (studentDB[user] && studentDB[user].dob === pass) {
             isValid = true;
-            // Format name nicely
             loggedInName = toTitleCase(studentDB[user].name);
         }
-    } 
-    // --- CHECK TEACHER ---
+    }
     else if (userRole === 'teacher') {
-        // user = Teacher Name, pass = Subject Code
-        // Direct string match
-        if (teacherDB[user] && teacherDB[user] === pass) {
+        const matchedKey = findCaseInsensitiveKey(teacherDB, user);
+        if (matchedKey && teacherDB[matchedKey] === pass) {
             isValid = true;
-            loggedInName = "Prof. " + user;
+            canonicalId = matchedKey;
+            loggedInName = "Prof. " + matchedKey;
         }
-    } 
-    // --- CHECK ADMIN ---
+    }
     else if (userRole === 'admin') {
-        // user = Username, pass = Password
-        if (adminDB[user] && adminDB[user] === pass) {
+        const matchedKey = findCaseInsensitiveKey(adminDB, user);
+        if (matchedKey && adminDB[matchedKey] === pass) {
             isValid = true;
-            loggedInName = user.split(' ')[0] + " (Admin)";
+            canonicalId = matchedKey;
+            loggedInName = matchedKey.split(' ')[0] + " (Admin)";
         }
     }
 
-    // --- RESULT ---
     if (isValid) {
-        // Store session data (for the dashboard to use later)
+        hideLoginError();
         sessionStorage.setItem("isLoggedIn", "true");
         sessionStorage.setItem("userRole", userRole);
         sessionStorage.setItem("userName", loggedInName);
-        sessionStorage.setItem("userID", user);
+        sessionStorage.setItem("userID", canonicalId);
 
-        alert("Login Successful! Welcome " + loggedInName);
-        
-        // Redirect logic (Based on file structure)
         if (userRole === 'student') {
             window.location.href = "pages/dashboard/student.html";
         } else if (userRole === 'teacher') {
@@ -280,8 +327,20 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
         } else {
             window.location.href = "pages/dashboard/admin.html";
         }
-
     } else {
-        alert("❌ Invalid Credentials. Please check details again.");
+        showLoginError("Invalid credentials. Please check your ID and password.");
     }
 });
+
+// Auto-select tab from URL query ?role=student|teacher|admin
+document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const roleParam = params.get('role');
+    if (roleParam && ['student', 'teacher', 'admin'].includes(roleParam)) {
+        switchTab(roleParam);
+    } else {
+        switchTab('student');
+    }
+});
+
+window.switchTab = switchTab;

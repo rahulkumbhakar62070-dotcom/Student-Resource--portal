@@ -1,9 +1,8 @@
-/* js/library.js */
+/* js/library.js — Firebase Digital Library + Stitch UI Integration */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, updateDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// YOUR CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyCm__tUZQ306quXAW6vbN7PsGGtYuttLik",
   authDomain: "bccl-ems-1826f.firebaseapp.com",
@@ -17,11 +16,11 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 // State
-const userRole = sessionStorage.getItem("userRole");
-const userName = sessionStorage.getItem("userName");
-const userID = sessionStorage.getItem("userID");
+const isLoggedIn = sessionStorage.getItem("isLoggedIn") === "true";
+const userRole = isLoggedIn ? sessionStorage.getItem("userRole") : null;
+const userName = isLoggedIn ? sessionStorage.getItem("userName") : null;
+const userID = isLoggedIn ? sessionStorage.getItem("userID") : null;
 
-// --- INITIAL DATA TO SEED ---
 const initialBooks = [
     { cat: "Common", title: "Higher Engineering Mathematics", author: "B.S. Grewal" },
     { cat: "CSE", title: "Let Us C", author: "Yashavant Kanetkar" },
@@ -47,34 +46,32 @@ const initialBooks = [
     { cat: "EE", title: "Electrical Measurements", author: "A.K. Sawhney" }
 ];
 
-/* --- INIT --- */
 window.onload = function() {
-    // 1. Check Auth
-    if (!sessionStorage.getItem("isLoggedIn")) {
-        const msg = document.getElementById('welcomeMsg');
-        if(msg) msg.innerHTML = `<span style="color:#ffcccb">You are not logged in. <a href="login.html" style="color:white; text-decoration:underline;">Login here</a> to access library features.</span>`;
+    const msg = document.getElementById('welcomeMsg');
+    if (!isLoggedIn) {
+        if (msg) msg.innerHTML = `Please <a href="login.html" class="underline font-semibold text-primary">sign in</a> to issue books from the library.`;
     } else {
-        const msg = document.getElementById('welcomeMsg');
-        if(msg) msg.innerText = `Welcome, ${userName} (${userRole})`;
-        // Show Seed Button only for Admins/Teachers to setup DB
+        if (msg) msg.innerText = `Signed in as ${userName} (${userRole})`;
         if (userRole === 'admin' || userRole === 'teacher') {
             const btn = document.getElementById('seedBtn');
-            if(btn) btn.style.display = 'inline-block';
+            if (btn) btn.style.display = 'inline-flex';
         }
     }
 
-    // 2. Start Listeners
     fetchBooks();
     fetchLibraryNotices();
 };
 
-/* --- 1. SEED DATABASE (One Time Use) --- */
 window.seedDatabase = async function() {
+    if (userRole !== 'admin' && userRole !== 'teacher') {
+        alert("⛔ Only faculty or admins can initialize the library database.");
+        return;
+    }
     if (!confirm("⚠️ This will upload 22 books to the database. Do this only ONCE. Proceed?")) return;
-    
+
     const batch = writeBatch(db);
     initialBooks.forEach(book => {
-        const docRef = doc(collection(db, "library_books")); // Auto-ID
+        const docRef = doc(collection(db, "library_books"));
         batch.set(docRef, {
             ...book,
             status: "available",
@@ -87,125 +84,193 @@ window.seedDatabase = async function() {
     try {
         await batch.commit();
         alert("✅ Database populated successfully!");
-        document.getElementById('seedBtn').style.display = 'none'; // Hide after success
+        document.getElementById('seedBtn').style.display = 'none';
     } catch (e) {
         alert("Error: " + e.message);
     }
 };
 
-/* --- 2. FETCH BOOKS --- */
 function fetchBooks() {
     const q = query(collection(db, "library_books"), orderBy("cat", "asc"));
-    
+
     onSnapshot(q, (snapshot) => {
         const tbody = document.getElementById('bookTableBody');
-        if(!tbody) return;
+        if (!tbody) return;
 
         if (snapshot.empty) {
-            tbody.innerHTML = `<tr><td colspan="5" class="text-center p-4">No books found in database. <br> (Teachers: Click 'Initialize Database' button above)</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-on-surface-variant">No books found in database.</td></tr>`;
             return;
         }
 
         tbody.innerHTML = "";
-        
+
         snapshot.forEach(docSnap => {
             const b = docSnap.data();
             const id = docSnap.id;
-            
-            let statusBadge = `<span class="badge-available">Available</span>`;
-            let actionBtn = "";
+            const borrowerName = b.issuedToName || "Unknown";
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-low/50';
+            tr.dataset.cat = b.cat || '';
+
+            const tdCat = document.createElement('td');
+            tdCat.className = 'px-4 py-3';
+            const catSpan = document.createElement('span');
+            catSpan.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary font-label text-label-sm';
+            catSpan.textContent = b.cat || "General";
+            tdCat.appendChild(catSpan);
+
+            const tdTitle = document.createElement('td');
+            tdTitle.className = 'px-4 py-3 font-body text-body-md font-semibold text-on-surface';
+            tdTitle.textContent = b.title || "Untitled";
+
+            const tdAuthor = document.createElement('td');
+            tdAuthor.className = 'px-4 py-3 font-body text-body-md text-on-surface-variant';
+            tdAuthor.textContent = b.author || "-";
+
+            const tdStatus = document.createElement('td');
+            tdStatus.className = 'px-4 py-3';
+            const badge = document.createElement('span');
+            if (b.status === "issued") {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+                badge.title = `Issued to ${borrowerName}`;
+                badge.textContent = 'Issued';
+            } else {
+                badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+                badge.textContent = 'Available';
+            }
+            tdStatus.appendChild(badge);
+
+            const tdAction = document.createElement('td');
+            tdAction.className = 'px-4 py-3 text-right';
 
             if (b.status === "issued") {
-                statusBadge = `<span class="badge-issued" title="Issued to ${b.issuedToName}">Issued</span>`;
-                
-                // Return Logic: Only Teachers can return
                 if (userRole === 'teacher' || userRole === 'admin') {
-                    actionBtn = `<button class="btn btn-return" onclick="returnBook('${id}', '${b.title}', '${b.issuedToName}')">Return</button>`;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'px-3 py-1.5 rounded bg-warning-container text-on-warning-container hover:opacity-90 font-label text-label-sm cursor-pointer';
+                    btn.textContent = 'Return';
+                    btn.addEventListener('click', () => window.returnBook(id, b.title || "Book", borrowerName));
+                    tdAction.appendChild(btn);
                 } else {
-                    actionBtn = `<span style="color:#aaa; font-size:0.8rem;">Checked Out</span>`;
+                    const span = document.createElement('span');
+                    span.className = 'font-body text-body-sm text-outline';
+                    span.textContent = 'Checked Out';
+                    tdAction.appendChild(span);
                 }
-
             } else {
-                // Issue Logic: Logged in users can issue
-                if (userRole) {
-                    actionBtn = `<button class="btn btn-issue" onclick="issueBook('${id}', '${b.title}')">Issue</button>`;
+                if (isLoggedIn && userRole) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'px-3 py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-sm transition-colors cursor-pointer';
+                    btn.textContent = 'Issue';
+                    btn.addEventListener('click', () => window.issueBook(id, b.title || "Book"));
+                    tdAction.appendChild(btn);
                 } else {
-                    actionBtn = `<span style="color:#aaa; font-size:0.8rem;">Login to Issue</span>`;
+                    const span = document.createElement('span');
+                    span.className = 'font-body text-body-sm text-outline';
+                    span.textContent = 'Login to Issue';
+                    tdAction.appendChild(span);
                 }
             }
 
-            const row = `
-                <tr>
-                    <td><span style="font-weight:600; color:#555;">${b.cat}</span></td>
-                    <td style="font-weight:600;">${b.title}</td>
-                    <td>${b.author}</td>
-                    <td>${statusBadge}</td>
-                    <td class="text-end">${actionBtn}</td>
-                </tr>
-            `;
-            tbody.innerHTML += row;
+            tr.appendChild(tdCat);
+            tr.appendChild(tdTitle);
+            tr.appendChild(tdAuthor);
+            tr.appendChild(tdStatus);
+            tr.appendChild(tdAction);
+            tbody.appendChild(tr);
         });
+
+        window.filterBooks();
+    }, (error) => {
+        console.error("Error loading books:", error);
+        const tbody = document.getElementById('bookTableBody');
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-error">Failed to load library database. Please check your connection.</td></tr>`;
+        }
     });
 }
 
-/* --- 3. FETCH NOTICES --- */
 function fetchLibraryNotices() {
     const q = query(collection(db, "uploads"), orderBy("timestamp", "desc"));
-    
+
     onSnapshot(q, (snapshot) => {
         const container = document.getElementById('noticeContainer');
-        if(!container) return;
+        if (!container) return;
         container.innerHTML = "";
-        
+
         let count = 0;
-        snapshot.forEach(doc => {
-            const data = doc.data();
-            // Filter manually for library notices
+        snapshot.forEach(docSnap => {
+            const data = docSnap.data();
             if (data.category === 'library_notice') {
                 count++;
-                const time = data.timestamp ? new Date(data.timestamp.toDate()).toLocaleDateString() : 'Just now';
-                container.innerHTML += `
-                    <div class="lib-notice">
-                        <h5>${data.title}</h5>
-                        <small><i class="fa-regular fa-clock"></i> ${time}</small>
-                        <p style="margin:5px 0 0 0; font-size:0.9rem; color:#555;">${data.desc}</p>
-                    </div>
-                `;
+                const time = (data.timestamp && typeof data.timestamp.toDate === 'function')
+                    ? data.timestamp.toDate().toLocaleDateString("en-GB", { day: '2-digit', month: 'short', year: 'numeric' })
+                    : 'Just now';
+
+                const noticeDiv = document.createElement('div');
+                noticeDiv.className = 'p-3 rounded bg-surface border border-outline-variant flex flex-col gap-1';
+
+                const h5 = document.createElement('h5');
+                h5.className = 'font-title text-body-md font-semibold text-on-surface';
+                h5.textContent = data.title || "Library Notice";
+
+                const small = document.createElement('small');
+                small.className = 'font-mono text-body-sm text-outline';
+                small.textContent = time;
+
+                const p = document.createElement('p');
+                p.className = 'font-body text-body-sm text-on-surface-variant';
+                p.textContent = data.desc || "";
+
+                noticeDiv.appendChild(h5);
+                noticeDiv.appendChild(small);
+                noticeDiv.appendChild(p);
+                container.appendChild(noticeDiv);
             }
         });
 
-        if(count === 0) container.innerHTML = "<p style='text-align:center; color:#888;'>No recent activity.</p>";
+        if (count === 0) container.innerHTML = "<p class='text-body-sm text-on-surface-variant text-center py-4'>No recent activity.</p>";
+    }, (error) => {
+        console.error("Error loading library notices:", error);
+        const container = document.getElementById('noticeContainer');
+        if (container) {
+            container.innerHTML = "<p class='text-body-sm text-error text-center py-4'>Unable to load library notices.</p>";
+        }
     });
 }
 
-/* --- 4. ISSUE BOOK (Student Action) --- */
 window.issueBook = async function(bookId, bookTitle) {
+    if (!isLoggedIn || !userRole) {
+        alert("Please log in first to issue a book.");
+        return;
+    }
     if (!confirm(`Confirm issue for "${bookTitle}"?`)) return;
 
     try {
         const bookRef = doc(db, "library_books", bookId);
-        
         await updateDoc(bookRef, {
             status: "issued",
             issuedTo: userID,
             issuedToName: userName,
             issuedDate: serverTimestamp()
         });
-
         alert("✅ Book Issued Successfully!");
     } catch (e) {
         alert("Error: " + e.message);
     }
 };
 
-/* --- 5. RETURN BOOK (Teacher Action) --- */
 window.returnBook = async function(bookId, bookTitle, studentName) {
+    if (userRole !== 'teacher' && userRole !== 'admin') {
+        alert("⛔ Only faculty or admins can mark a book as returned.");
+        return;
+    }
     if (!confirm(`Mark "${bookTitle}" as returned by ${studentName}?`)) return;
 
     try {
         const bookRef = doc(db, "library_books", bookId);
-        
-        // 1. Update Book Status
         await updateDoc(bookRef, {
             status: "available",
             issuedTo: null,
@@ -213,7 +278,6 @@ window.returnBook = async function(bookId, bookTitle, studentName) {
             issuedDate: null
         });
 
-        // 2. Add Log to Notices
         await addDoc(collection(db, "uploads"), {
             title: "📖 Book Returned",
             category: "library_notice",
@@ -228,23 +292,43 @@ window.returnBook = async function(bookId, bookTitle, studentName) {
     }
 };
 
-/* --- 6. UI HELPERS --- */
-window.openNotesModal = function() {
-    // Check if Bootstrap is loaded
-    if(typeof bootstrap !== 'undefined') {
-        const modal = new bootstrap.Modal(document.getElementById('notesModal'));
-        modal.show();
-    } else {
-        alert("Bootstrap JS not loaded.");
-    }
-};
-
 window.filterBooks = function() {
-    const term = document.getElementById('bookSearch').value.toLowerCase();
+    const searchEl = document.getElementById('bookSearch');
+    const term = searchEl ? searchEl.value.toLowerCase() : '';
+    const selectedCat = document.querySelector('input[name="bookCat"]:checked')?.value || 'all';
     const rows = document.querySelectorAll('#bookTableBody tr');
-    
+
     rows.forEach(row => {
         const text = row.innerText.toLowerCase();
-        row.style.display = text.includes(term) ? '' : 'none';
+        const cat = row.dataset.cat || '';
+        const matchSearch = !term || text.includes(term);
+        const matchCat = selectedCat === 'all' || cat === selectedCat;
+        row.style.display = (matchSearch && matchCat) ? '' : 'none';
+    });
+};
+
+window.resetBookFilters = function() {
+    const searchEl = document.getElementById('bookSearch');
+    if (searchEl) searchEl.value = '';
+    const allRadio = document.querySelector('input[name="bookCat"][value="all"]');
+    if (allRadio) allRadio.checked = true;
+    window.filterBooks();
+};
+
+window.switchLibTab = function(tabName, clickedBtn) {
+    document.querySelectorAll('.lib-tab').forEach(btn => {
+        const active = btn === clickedBtn;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('border-secondary', active);
+        btn.classList.toggle('text-secondary', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-on-surface-variant', !active);
+    });
+
+    ['books', 'notes', 'pyqs'].forEach(id => {
+        const panel = document.getElementById(`panel-${id}`);
+        if (!panel) return;
+        if (id === tabName) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
     });
 };

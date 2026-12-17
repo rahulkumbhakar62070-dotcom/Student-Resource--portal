@@ -1,179 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>Digital Library | KKCEM</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/navbar.css">
-
-<style>
-/* Library Specific Styles */
-body { background: linear-gradient(135deg,#e6ebf5,#f9fbfd); }
-.library-container { margin-top: 90px; padding-bottom: 60px; max-width: 1200px; }
-
-/* Status Badges */
-.badge-available { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; }
-.badge-issued { background-color: #ffebee; color: #c62828; border: 1px solid #ffcdd2; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; }
-
-/* Action Buttons */
-.btn-issue { background-color: var(--primary-green); color: white; border: none; border-radius: 5px; padding: 5px 15px; font-size: 0.85rem; }
-.btn-return { background-color: #fbc02d; color: #333; border: none; border-radius: 5px; padding: 5px 15px; font-size: 0.85rem; font-weight: 600; }
-.btn-issue:hover { background-color: #063c23; color: white; }
-
-/* Book Table */
-.book-table { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-.book-table th { background: #f1f5f9; color: #475569; font-weight: 600; padding: 15px; border-bottom: 2px solid #e2e8f0; }
-.book-table td { padding: 15px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
-
-/* Notice Card */
-.lib-notice { background: white; border-left: 4px solid var(--accent-gold); padding: 15px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-.lib-notice h5 { font-size: 1rem; margin-bottom: 5px; color: #333; }
-.lib-notice small { color: #888; font-size: 0.75rem; }
-
-/* Card Styles */
-.lib-card { background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); border-radius: 15px; text-align: center; padding: 25px; height: 100%; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-.lib-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-.lib-icon { font-size: 2.5rem; margin-bottom: 15px; }
-
-/* Loading Spinner */
-.spinner-container { display: flex; justify-content: center; padding: 40px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Resources &amp; Digital Library — College Campus (KKCEM)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/theme-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
 </head>
-<body>
 
-    <video autoplay loop muted playsinline class="back-video"><source src="assets/images/background.mp4" type="video/mp4"></video>
-    <div class="video_overlay"></div>
+<body class="text-on-surface font-body min-h-screen flex flex-col">
 
-    <header class="top_header">
-        <div class="header_left">
-            <div class="menu_toggle_btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></div>
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-book-reader" style="color:white;"></i>
-                <div class="portal_title">Digital Library</div>
-            </div>
+  <video autoplay loop muted playsinline class="back-video">
+    <source src="assets/images/background.mp4" type="video/mp4">
+  </video>
+  <div class="video_overlay"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary text-on-primary">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="mailto:admission@kkcemdhanbad.ac.in"
+          class="inline-flex items-center gap-1.5 text-body-sm text-on-primary/90 hover:text-on-primary">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">mail</span>
+          <span>info@kkcem.edu.in</span>
+        </a>
+        <a href="tel:7091193041"
+          class="inline-flex items-center gap-1.5 text-body-sm text-on-primary/90 hover:text-on-primary tabular-nums">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+          <span>+91 7091193041</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3 text-body-sm">
+        <a href="login.html?role=student" class="text-on-primary/90 hover:text-on-primary">Student Login</a>
+        <span class="text-on-primary/40" aria-hidden="true">|</span>
+        <a href="login.html?role=teacher" class="text-on-primary/90 hover:text-on-primary">Faculty Login</a>
+        <span class="text-on-primary/40" aria-hidden="true">|</span>
+        <a href="login.html?role=admin" class="text-on-primary/90 hover:text-on-primary">Admin Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+        <img src="assets/images/logo.png" alt="KKCEM Crest"
+          class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0 bg-white">
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md lg:text-title-lg text-primary leading-tight">College Campus</span>
+          <span class="font-body text-body-sm text-on-surface-variant leading-tight truncate">K. K. College of
+            Engineering &amp; Management</span>
         </div>
-        <div class="header_right">
-            <a href="login.html" class="nav_login_btn">Login <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-    </header>
+      </a>
 
-    <div class="sidebar_overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar_header"><h3>KKCEM Portal</h3><div class="menu_toggle_btn" onclick="closeSidebar()"><i class="fa-solid fa-times"></i></div></div>
-        <ul class="menu_list">
-            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-            <li>
-                <a href="#" onclick="toggleSubMenu('aboutSub')"><i class="fa-solid fa-landmark"></i> About <i class="fa-solid fa-chevron-down"></i></a>
-                <ul class="sub_menu show" id="aboutSub">
-                    <li><a href="pages/about/academics.html">Academics</a></li>
-                    <li><a href="pages/about/admissions.html">Admissions</a></li>
-                    <li><a href="pages/about/placements.html">Placements</a></li>
-                    <li><a href="library.html" class="active" style="color:var(--accent-gold);">Library</a></li>
-                </ul>
-            </li>
-            <li><a href="pages/announcements.html"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
-            <li><a href="pages/about/contact.html"><i class="fa-solid fa-phone"></i> Contact</a></li>
-            <li><a href="https://jutranchi.ac.in/?page_id=1113" target="_blank"><i class="fa-solid fa-university"></i> JUT Notices</a></li>
-            <li><a href="pages/scholarship.html"><i class="fa-solid fa-hand-holding-dollar"></i> Scholarships</a></li>
-            <li><a href="#" onclick="openSettings()"><i class="fa-solid fa-gear"></i> Settings</a></li>
-        </ul>
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
+        <a href="index.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Home</a>
+        <a href="pages/about/academics.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Academics</a>
+        <a href="pages/about/admissions.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Admissions</a>
+        <a href="pages/about/placements.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Placements</a>
+        <a href="library.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Library</a>
+        <a href="pages/announcements.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Notices</a>
+        <a href="pages/scholarship.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Scholarships</a>
+        <a href="pages/about/contact.html"
+          class="public-nav-link px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-low font-label text-label-md">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openSettings()" aria-label="Portal settings"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        </button>
+        <a href="login.html"
+          class="nav_login_btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors">
+          <span>Portal Login</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
     </div>
 
-    <div class="container library-container">
-        
-        <div class="row mb-4">
-            <div class="col-12 text-center text-white">
-                <h2 style="font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">📚 Library Management System</h2>
-                <p id="welcomeMsg" style="opacity: 0.9;">Please log in to issue books.</p>
-                <button id="seedBtn" class="btn btn-sm btn-warning mt-2" style="display:none;" onclick="seedDatabase()">⚠️ Initialize Book Database</button>
-            </div>
+    <nav id="mobile-nav" aria-label="Mobile navigation"
+      class="lg:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-4 flex flex-col gap-1"
+      hidden>
+      <a href="index.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Home</a>
+      <a href="library.html" class="px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-md">Digital
+        Library</a>
+      <a href="pages/announcements.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Notices</a>
+      <a href="pages/about/academics.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Academics</a>
+      <a href="pages/scholarship.html"
+        class="px-3.5 py-2 rounded text-on-surface hover:bg-surface-container-low font-label text-label-md">Scholarships</a>
+      <a href="login.html"
+        class="px-3.5 py-2 rounded bg-secondary text-on-secondary text-center font-label text-label-md mt-2">Portal
+        Login</a>
+    </nav>
+  </header>
+
+  <!-- Page Hero Banner -->
+  <section class="bg-surface-container-low/85 backdrop-blur-sm border-b border-outline-variant">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-8 lg:py-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col gap-3 w-full max-w-2xl">
+        <div>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-primary">Digital Library &amp; Study
+            Resources</h1>
+          <p class="font-body text-body-lg text-on-surface-variant">Browse book availability, issue textbooks, and
+            access 1st–4th year lecture notes &amp; PYQs.</p>
+          <p id="welcomeMsg" class="mt-2 font-label text-label-md text-secondary">Checking session...</p>
+          <button id="seedBtn" type="button" onclick="seedDatabase()" style="display:none;"
+            class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-warning-container text-on-warning-container font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-title-md">database</span>
+            <span>Initialize Book Database</span>
+          </button>
         </div>
 
-        <div class="row g-4 mb-5">
-            <div class="col-md-4">
-                <div class="lib-card">
-                    <div class="lib-icon">📒</div>
-                    <h4>Lecture Notes</h4>
-                    <p>Access notes for 1st to 4th Year</p>
-                    <button class="btn btn-primary" onclick="openNotesModal()">Browse Notes</button>
-                </div>
-            </div>
+        <form onsubmit="event.preventDefault(); filterBooks();"
+          class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="relative flex-1">
+            <span aria-hidden="true"
+              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-title-lg">search</span>
+            <input id="bookSearch" type="search" onkeyup="filterBooks()"
+              placeholder="Search book title, author, or department..." aria-label="Search library books"
+              class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+          </div>
+          <button type="submit"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg transition-colors cursor-pointer">
+            <span>Search</span>
+          </button>
+        </form>
+      </div>
 
-            <div class="col-md-4">
-                <div class="lib-card">
-                    <div class="lib-icon">📝</div>
-                    <h4>Question Bank</h4>
-                    <p>Previous Year Questions (PYQ)</p>
-                    <a href="https://drive.google.com/drive/folders/1NbHjEUgSQPXuiQzWvv4GOBK3ZcRWD_Iy" target="_blank" class="btn btn-primary">Open Drive</a>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="lib-card" style="text-align: left; max-height: 250px; overflow-y: auto;">
-                    <h5 style="border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-bottom: 15px;">🔔 Library Log & Notices</h5>
-                    <div id="noticeContainer">
-                        <div class="spinner-border text-primary" role="status"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-12">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="text-white fw-bold" style="text-shadow: 0 2px 5px rgba(0,0,0,0.5);">📖 Book Availability</h3>
-                    <div class="input-group" style="width: 300px;">
-                        <span class="input-group-text"><i class="fa-solid fa-search"></i></span>
-                        <input type="text" id="bookSearch" class="form-control" placeholder="Search Title or Author..." onkeyup="filterBooks()">
-                    </div>
-                </div>
-
-                <div class="book-table">
-                    <table class="table mb-0">
-                        <thead>
-                            <tr>
-                                <th>Category</th>
-                                <th>Book Title</th>
-                                <th>Author</th>
-                                <th>Status</th>
-                                <th class="text-end">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="bookTableBody">
-                            <tr><td colspan="5" class="text-center p-4">Loading Library Database...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
+      <div
+        class="w-56 h-36 rounded-md bg-primary text-on-primary p-4 hidden md:flex items-center justify-center shadow-sm shrink-0">
+        <svg viewBox="0 0 120 90" class="w-36 h-28" aria-hidden="true">
+          <rect x="14" y="60" width="92" height="14" rx="4" fill="#D8E2FF" />
+          <rect x="20" y="44" width="80" height="14" rx="4" fill="#9DC1FF" />
+          <rect x="26" y="28" width="68" height="14" rx="4" fill="#FFFFFF" />
+          <polygon points="60,8 94,20 60,32 26,20" fill="#1769D2" stroke="#FFFFFF" stroke-width="2" />
+          <line x1="90" y1="22" x2="90" y2="38" stroke="#FBC02D" stroke-width="2.5" />
+          <circle cx="90" cy="40" r="3" fill="#FBC02D" />
+        </svg>
+      </div>
     </div>
+  </section>
 
-    <div class="modal fade" id="notesModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Select Academic Year</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body d-grid gap-3 p-4">
-                    <a href="https://drive.google.com/drive/folders/1NXcgAfivADQTrZ8RJBoqLsChl3k-wLEE" target="_blank" class="btn btn-outline-primary btn-lg text-start"><i class="fa-solid fa-folder-open me-2"></i> 1st Year Notes</a>
-                    <a href="https://drive.google.com/drive/folders/1b523Wrn0aw-0C38Rhx246tKAwZUL0jbX" target="_blank" class="btn btn-outline-primary btn-lg text-start"><i class="fa-solid fa-folder-open me-2"></i> 2nd Year Notes</a>
-                    <a href="https://drive.google.com/drive/folders/1N_Mo1AoK5q6C0T8lZgEdKYdDGU-pD10R" target="_blank" class="btn btn-outline-primary btn-lg text-start"><i class="fa-solid fa-folder-open me-2"></i> 3rd Year Notes</a>
-                    <a href="https://drive.google.com/drive/folders/1N_eI7Udp8D_3m37XSbvkrhkV_79_AePp" target="_blank" class="btn btn-outline-primary btn-lg text-start"><i class="fa-solid fa-folder-open me-2"></i> 4th Year Notes</a>
-                </div>
-            </div>
+  <!-- Main Content: Filter Sidebar + Library Tabs -->
+  <main
+    class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left Sidebar: Department Filter + Live Library Log -->
+    <aside class="lg:col-span-3 flex flex-col gap-5">
+      <div
+        class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-primary">Filter By</h2>
+          <button type="button" onclick="resetBookFilters()"
+            class="font-label text-label-md text-secondary hover:text-primary cursor-pointer">Reset</button>
         </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-md text-on-surface-variant uppercase tracking-wide">Category</h3>
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="radio" name="bookCat" value="all" checked onchange="filterBooks()"
+              class="text-secondary focus:ring-secondary">
+            <span class="font-body text-body-md text-on-surface">All Categories</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="radio" name="bookCat" value="Common" onchange="filterBooks()"
+              class="text-secondary focus:ring-secondary">
+            <span class="font-body text-body-md text-on-surface">Common / Math</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="radio" name="bookCat" value="CSE" onchange="filterBooks()"
+              class="text-secondary focus:ring-secondary">
+            <span class="font-body text-body-md text-on-surface">CSE</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="radio" name="bookCat" value="EE" onchange="filterBooks()"
+              class="text-secondary focus:ring-secondary">
+            <span class="font-body text-body-md text-on-surface">Electrical (EE)</span>
+          </label>
+        </div>
+      </div>
+
+      <div
+        class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+          <span class="material-symbols-outlined text-secondary">history</span>
+          <h2 class="font-headline text-title-md text-primary">Library Log &amp; Notices</h2>
+        </div>
+        <div id="noticeContainer" class="flex flex-col gap-2.5 max-h-80 overflow-y-auto">
+          <p class="text-body-sm text-on-surface-variant">Loading library activity...</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Workspace: Tabs + Books / Notes / PYQs -->
+    <div class="lg:col-span-9 flex flex-col gap-5">
+      <div role="tablist" aria-label="Library sections"
+        class="flex flex-wrap items-center gap-6 border-b border-outline-variant">
+        <button role="tab" type="button" data-tab="books" aria-selected="true" onclick="switchLibTab('books', this)"
+          class="lib-tab pb-3 border-b-2 border-secondary text-secondary font-label text-label-lg cursor-pointer">Book
+          Availability</button>
+        <button role="tab" type="button" data-tab="notes" aria-selected="false" onclick="switchLibTab('notes', this)"
+          class="lib-tab pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg cursor-pointer">Lecture
+          Notes (1st–4th Yr)</button>
+        <button role="tab" type="button" data-tab="pyqs" aria-selected="false" onclick="switchLibTab('pyqs', this)"
+          class="lib-tab pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg cursor-pointer">Question
+          Bank (PYQs)</button>
+      </div>
+
+      <!-- Tab 1: Live Book Availability Table -->
+      <section id="panel-books"
+        class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Category</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Book Title</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Author</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Status</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookTableBody" class="divide-y divide-outline-variant">
+              <tr>
+                <td colspan="5" class="px-4 py-8 text-center text-on-surface-variant">Loading Library Database...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Lecture Notes Grid -->
+      <section id="panel-notes" class="grid grid-cols-1 sm:grid-cols-2 gap-4" hidden>
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span
+              class="w-10 h-10 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0"><span
+                class="material-symbols-outlined">folder_open</span></span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">1st Year Lecture Notes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Common Engineering Physics, Chemistry, Math
+                &amp; Programming</p>
+            </div>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1NXcgAfivADQTrZ8RJBoqLsChl3k-wLEE" target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md">open_in_new</span>
+            <span>Open Google Drive</span>
+          </a>
+        </article>
+
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span
+              class="w-10 h-10 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0"><span
+                class="material-symbols-outlined">folder_open</span></span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">2nd Year Lecture Notes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Core departmental subjects &amp; lab manuals</p>
+            </div>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1b523Wrn0aw-0C38Rhx246tKAwZUL0jbX" target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md">open_in_new</span>
+            <span>Open Google Drive</span>
+          </a>
+        </article>
+
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span
+              class="w-10 h-10 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0"><span
+                class="material-symbols-outlined">folder_open</span></span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">3rd Year Lecture Notes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Advanced engineering modules &amp; electives</p>
+            </div>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1N_Mo1AoK5q6C0T8lZgEdKYdDGU-pD10R" target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md">open_in_new</span>
+            <span>Open Google Drive</span>
+          </a>
+        </article>
+
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span
+              class="w-10 h-10 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0"><span
+                class="material-symbols-outlined">folder_open</span></span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">4th Year Lecture Notes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Final year electives, seminars &amp; project
+                references</p>
+            </div>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1N_eI7Udp8D_3m37XSbvkrhkV_79_AePp" target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md">open_in_new</span>
+            <span>Open Google Drive</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- Tab 3: Question Bank (PYQs) -->
+      <section id="panel-pyqs" class="grid grid-cols-1 sm:grid-cols-2 gap-4" hidden>
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span
+              class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0"><span
+                class="material-symbols-outlined">quiz</span></span>
+            <div>
+              <h3 class="font-headline text-title-lg text-primary">JUT Previous Year Question Bank</h3>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">Download semester-wise JUT &amp; PUT
+                previous year question papers from the official Drive repository.</p>
+            </div>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1NbHjEUgSQPXuiQzWvv4GOBK3ZcRWD_Iy" target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md">open_in_new</span>
+            <span>Open Question Bank Drive</span>
+          </a>
+        </article>
+
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span
+              class="w-11 h-11 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0"><span
+                class="material-symbols-outlined">school</span></span>
+            <div>
+              <h3 class="font-headline text-title-lg text-primary">Faculty Uploaded PYQs &amp; Notes</h3>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">Log into your Student Dashboard to access
+                subject-specific notes and PYQs uploaded by KKCEM faculty.</p>
+            </div>
+          </div>
+          <a href="login.html"
+            class="hero_portal_link inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors">
+            <span>Open Portal Dashboard</span>
+            <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+          </a>
+        </article>
+      </section>
     </div>
+  </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/navbar.js"></script>
-    <script type="module" src="js/library.js"></script>
+  <!-- Institutional Footer -->
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div
+      class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-wrap items-center justify-between gap-2 text-body-sm text-on-primary/80">
+      <span>© 2026 College Campus — K. K. College of Engineering and Management, Dhanbad.</span>
+      <a href="index.html" class="hover:text-on-primary">Back to Home</a>
+    </div>
+  </footer>
 
+  <script src="js/navbar.js"></script>
+  <script type="module" src="js/library.js"></script>
 </body>
+
 </html>

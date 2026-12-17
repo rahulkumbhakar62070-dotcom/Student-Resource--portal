@@ -5,7 +5,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 90px 15px 30px;
 }
 
 .login_card {
@@ -124,6 +125,21 @@ body {
 .admin_link_text:hover {
     color: var(--primary-green);
     text-decoration: underline;
+}
+
+.login_error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    text-align: center;
+    display: none;
+}
+.login_error.visible {
+    display: block;
 }
 
 /* Back to Home Link */

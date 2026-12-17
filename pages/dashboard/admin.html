@@ -1,174 +1,459 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | KKCEM</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-    
-    <link rel="stylesheet" href="../../css/main.css">
-    <link rel="stylesheet" href="../../css/dashboard.css">
-    <link rel="stylesheet" href="../../css/navbar.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — College Campus (KKCEM)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../js/theme-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/navbar.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 </head>
-<body>
 
-    <div style="background: var(--primary-green); padding: 15px 20px; display:flex; justify-content:space-between; align-items:center; color:white; position: sticky; top: 0; z-index: 100;">
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <div class="menu_toggle_btn" onclick="toggleSidebar()">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-shield-halved"></i>
-                <h3 style="font-weight: 600; margin: 0;">Admin Panel</h3>
-            </div>
-        </div>
-        <button onclick="handleLogout()" style="background:rgba(255,255,255,0.2); border:none; color:white; cursor:pointer; padding: 8px 15px; border-radius: 20px; font-size: 0.85rem;">
-            <i class="fa-solid fa-power-off"></i> Logout
+<body class="text-on-surface font-body min-h-screen flex">
+
+  <video autoplay loop muted playsinline class="back-video">
+    <source src="../../assets/images/background.mp4" type="video/mp4">
+  </video>
+  <div class="video_overlay"></div>
+
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-primary/50 z-40 lg:hidden" hidden></div>
+
+  <!-- Dark Navy Admin Sidebar -->
+  <aside id="portal-sidebar" aria-label="Admin Portal Navigation"
+    class="fixed inset-y-0 left-0 z-50 w-64 bg-primary text-on-primary min-h-screen flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+    <div class="p-4 flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <a href="../../index.html" class="flex items-center gap-2.5 min-w-0">
+          <img src="../../assets/images/logo.png" alt="KKCEM Crest"
+            class="w-9 h-9 rounded-full object-cover shrink-0 bg-white">
+          <span class="font-headline text-title-lg text-on-primary truncate">College Campus</span>
+        </a>
+        <button id="close-sidebar-btn" type="button" aria-label="Close sidebar"
+          class="lg:hidden p-1.5 rounded text-on-primary/80 hover:text-on-primary cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
+      </div>
+
+      <!-- Admin Profile Card -->
+      <div class="bg-surface-container-lowest text-on-surface rounded-md p-3.5 flex items-center gap-3 shadow-sm">
+        <img id="profileImg"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%230B2854'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Arial' font-size='44'%3EA%3C/text%3E%3C/svg%3E"
+          alt="Admin" class="w-12 h-12 rounded-full object-cover border border-outline-variant shrink-0">
+        <div class="min-w-0">
+          <h2 id="profileName" class="font-title text-title-md text-on-surface truncate">Loading...</h2>
+          <p id="profileID" class="font-mono text-body-sm text-on-surface-variant truncate">System Admin</p>
+        </div>
+      </div>
+
+      <p class="px-3 font-label text-label-sm text-on-primary/70 uppercase tracking-wider">Admin Dashboard</p>
+
+      <nav class="flex flex-col gap-1">
+        <a href="#overview"
+          class="flex items-center gap-3 px-3 py-2 rounded bg-secondary text-on-secondary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <button type="button" onclick="openUploadModal('announcement'); closeSidebar();"
+          class="w-full text-left flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+          <span>Post Announcement</span>
+        </button>
+        <button type="button" onclick="openModal('note'); closeSidebar();"
+          class="w-full text-left flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">library_books</span>
+          <span>Manage Resources</span>
+        </button>
+        <button type="button" onclick="openModal('notice'); closeSidebar();"
+          class="w-full text-left flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span>Manage Notices</span>
+        </button>
+        <button type="button" onclick="openModal('result'); closeSidebar();"
+          class="w-full text-left flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span>
+          <span>Manage Results</span>
+        </button>
+        <a href="../../library.html"
+          class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_library</span>
+          <span>Digital Library</span>
+        </a>
+        <a href="../announcements.html"
+          class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">public</span>
+          <span>Public Notices</span>
+        </a>
+        <button type="button" onclick="openSettings()"
+          class="w-full text-left flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </button>
+      </nav>
     </div>
 
-    <div class="sidebar_overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar_header">
-            <h3>KKCEM Portal</h3>
-            <div class="menu_toggle_btn" onclick="closeSidebar()">
-                <i class="fa-solid fa-times"></i>
-            </div>
-        </div>
-        <ul class="menu_list">
-            <li><a href="../../index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-            <li><a href="#" class="active" style="border-left-color: #fbc02d; background: rgba(255,255,255,0.1);"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
-            <li>
-                <a href="#" onclick="toggleSubMenu('dashAboutSub')"><i class="fa-solid fa-landmark"></i> About <i class="fa-solid fa-chevron-down"></i></a>
-                <ul class="sub_menu" id="dashAboutSub">
-                    <li><a href="../about/academics.html">Academics</a></li>
-                    <li><a href="../about/admissions.html">Admissions</a></li>
-                    <li><a href="../about/placements.html">Placements</a></li>
-
-<li><a href="../../library.html">Library</a></li> 
-
-                </ul>
-            </li>
-            <li><a href="../../pages/announcements.html"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
-            <li><a href="../../pages/about/contact.html"><i class="fa-solid fa-phone"></i> Contact</a></li>
-            <li><a href="https://jutranchi.ac.in/?page_id=1113" target="_blank"><i class="fa-solid fa-university"></i> JUT Notices</a></li>
-            <li><a href="../../pages/scholarship.html"><i class="fa-solid fa-hand-holding-dollar"></i> Scholarships</a></li>
-            <li><a href="#" onclick="openSettings()"><i class="fa-solid fa-gear"></i> Settings</a></li>
-        </ul>
+    <div class="p-4 border-t border-on-primary/15">
+      <button type="button" onclick="handleLogout()"
+        class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-primary/85 hover:bg-on-primary/10 font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </button>
     </div>
+  </aside>
 
-    <div class="dash_container">
-        <div class="profile_card">
-            <img src="" id="profileImg" class="profile_img" alt="Admin">
-            <div class="profile_info">
-                <h2 id="profileName">Loading...</h2>
-                <p id="profileID">Checking Permissions...</p>
-                <span class="role_badge" style="background: #333; color: white;">System Administrator</span>
-            </div>
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header
+      class="bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-4 sticky top-0 z-30">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu"
+          class="lg:hidden p-2 rounded bg-surface-container-low text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <div class="relative w-full max-w-md">
+          <span aria-hidden="true"
+            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-title-lg">search</span>
+          <input id="universalSearch" type="search" placeholder="Search entire database..." aria-label="Search platform"
+            class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="openUploadModal()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span class="hidden sm:inline">Upload Material</span>
+        </button>
+        <img id="headerAvatarImg"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%230B2854'/%3E%3C/svg%3E"
+          alt="Admin" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+      </div>
+    </header>
+
+    <main id="overview" class="p-gutter-md lg:p-gutter-lg flex flex-col gap-6 max-w-7xl w-full mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary">Dashboard Overview</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Manage KKCEM announcements, notices, and academic
+            resources</p>
+        </div>
+        <button type="button" onclick="openUploadModal('announcement')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>New Announcement</span>
+        </button>
+      </div>
+
+      <!-- 4 Live KPI Cards -->
+      <section aria-label="Platform statistics"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex items-center gap-4 h-full">
+          <span
+            class="w-12 h-12 rounded-md bg-surface-container-low text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_open</span>
+          </span>
+          <div>
+            <p id="kpiTotalUploads" class="font-headline text-headline-lg text-on-surface tabular-nums leading-tight">0
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant">Total Records</p>
+          </div>
+        </article>
+
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex items-center gap-4 h-full">
+          <span
+            class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+          </span>
+          <div>
+            <p id="kpiNotesCount" class="font-headline text-headline-lg text-on-surface tabular-nums leading-tight">0
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant">Notes &amp; E-Books</p>
+          </div>
+        </article>
+
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex items-center gap-4 h-full">
+          <span
+            class="w-12 h-12 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">campaign</span>
+          </span>
+          <div>
+            <p id="kpiNoticeCount" class="font-headline text-headline-lg text-on-surface tabular-nums leading-tight">0
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant">Notices &amp; Alerts</p>
+          </div>
+        </article>
+
+        <article
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex items-center gap-4 h-full">
+          <span
+            class="w-12 h-12 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">quiz</span>
+          </span>
+          <div>
+            <p id="kpiPyqCount" class="font-headline text-headline-lg text-on-surface tabular-nums leading-tight">0</p>
+            <p class="font-body text-body-md text-on-surface-variant">PYQ Papers</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Recent Activities + System Overview Donut -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div
+          class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-3 h-full">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-title-lg text-primary">Recent Activities</h2>
+            <button type="button" onclick="openModal('announcement')"
+              class="font-label text-label-md text-secondary hover:text-primary cursor-pointer">View Announcements
+              →</button>
+          </div>
+          <div id="recentActivitiesFeed" class="divide-y divide-outline-variant">
+            <p class="loading_text">Loading...</p>
+          </div>
         </div>
 
-        <div class="search_wrapper">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="universalSearch" placeholder="Search entire database...">
+        <div
+          class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <h2 class="font-headline text-title-lg text-primary">System Overview</h2>
+          <div class="flex flex-wrap items-center justify-center gap-6 py-2">
+            <div class="relative w-36 h-36 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" aria-label="Portal Distribution">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#EAF1FF" stroke-width="14"></circle>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#1769D2" stroke-width="14" stroke-dasharray="289"
+                  stroke-dashoffset="48" stroke-linecap="round"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span class="font-headline text-headline-md text-primary tabular-nums">100%</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Firebase Live</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-secondary"></span><span
+                  class="font-body text-body-md text-on-surface">Students DB</span><span
+                  class="font-mono text-mono-md text-on-surface-variant">91</span></div>
+              <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-success"></span><span
+                  class="font-body text-body-md text-on-surface">Faculty</span><span
+                  class="font-mono text-mono-md text-on-surface-variant">6</span></div>
+              <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-warning"></span><span
+                  class="font-body text-body-md text-on-surface">Admins</span><span
+                  class="font-mono text-mono-md text-on-surface-variant">6</span></div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="grid_container">
-            <div class="mini_window">
-                <div class="window_header bg-notes">
-                    <span><i class="fa-solid fa-book"></i> Notes</span>
-                    <button class="view_all_btn" onclick="openModal('note')">Manage</button>
-                </div>
-                <div class="window_content" id="mini_notes"><p class="loading_text">Fetching...</p></div>
-            </div>
-            <div class="mini_window">
-                <div class="window_header bg-ebooks">
-                    <span><i class="fa-solid fa-book-atlas"></i> E-Books</span>
-                    <button class="view_all_btn" onclick="openModal('ebook')">Manage</button>
-                </div>
-                <div class="window_content" id="mini_ebooks"><p class="loading_text">Fetching...</p></div>
-            </div>
-            <div class="mini_window">
-                <div class="window_header bg-pyqs">
-                    <span><i class="fa-solid fa-clock-rotate-left"></i> Exam Papers</span>
-                    <button class="view_all_btn" onclick="openModal('pyq')">Manage</button>
-                </div>
-                <div class="window_content" id="mini_pyqs"><p class="loading_text">Fetching...</p></div>
-            </div>
-            <div class="mini_window">
-                <div class="window_header bg-notices">
-                    <span><i class="fa-solid fa-bell"></i> Official Notices</span>
-                    <button class="view_all_btn" onclick="openModal('notice')">Manage</button>
-                </div>
-                <div class="window_content" id="mini_notices"><p class="loading_text">Fetching...</p></div>
-            </div>
+      <!-- Live Resource Management Table -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-title-lg text-primary">Resource &amp; Notice Management</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Filter, open, or delete live records from Firebase
+            </p>
+          </div>
+          <select id="categoryFilter" aria-label="Filter by category"
+            class="rounded border border-outline-variant bg-surface px-3 py-1.5 text-body-md text-on-surface">
+            <option value="all">All Categories</option>
+            <option value="announcement">Public Announcements</option>
+            <option value="notice">Class Notices</option>
+            <option value="note">Notes</option>
+            <option value="ebook">E-Books</option>
+            <option value="pyq">PYQs</option>
+            <option value="assignment">Assignments</option>
+            <option value="result">Results</option>
+          </select>
         </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Title</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Category</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Uploader</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Date</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminResourceTableBody" class="divide-y divide-outline-variant">
+              <tr>
+                <td colspan="5" class="px-4 py-8 text-center text-on-surface-variant">Loading database...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Category Mini Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h3 class="font-headline text-title-md text-primary">Notes</h3>
+            <button type="button" onclick="openModal('note')"
+              class="font-label text-label-md text-secondary cursor-pointer">Manage</button>
+          </div>
+          <div id="mini_notes" class="flex flex-col gap-2">
+            <p class="loading_text">Fetching...</p>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h3 class="font-headline text-title-md text-primary">E-Books</h3>
+            <button type="button" onclick="openModal('ebook')"
+              class="font-label text-label-md text-secondary cursor-pointer">Manage</button>
+          </div>
+          <div id="mini_ebooks" class="flex flex-col gap-2">
+            <p class="loading_text">Fetching...</p>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h3 class="font-headline text-title-md text-primary">PYQs</h3>
+            <button type="button" onclick="openModal('pyq')"
+              class="font-label text-label-md text-secondary cursor-pointer">Manage</button>
+          </div>
+          <div id="mini_pyqs" class="flex flex-col gap-2">
+            <p class="loading_text">Fetching...</p>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h3 class="font-headline text-title-md text-primary">Announcements</h3>
+            <button type="button" onclick="openModal('announcement')"
+              class="font-label text-label-md text-secondary cursor-pointer">Manage</button>
+          </div>
+          <div id="mini_announcements" class="flex flex-col gap-2">
+            <p class="loading_text">Fetching...</p>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h3 class="font-headline text-title-md text-primary">Class Notices</h3>
+            <button type="button" onclick="openModal('notice')"
+              class="font-label text-label-md text-secondary cursor-pointer">Manage</button>
+          </div>
+          <div id="mini_notices" class="flex flex-col gap-2">
+            <p class="loading_text">Fetching...</p>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h3 class="font-headline text-title-md text-primary">Assignments</h3>
+            <button type="button" onclick="openModal('assignment')"
+              class="font-label text-label-md text-secondary cursor-pointer">Manage</button>
+          </div>
+          <div id="mini_assignments" class="flex flex-col gap-2">
+            <p class="loading_text">Fetching...</p>
+          </div>
+        </div>
+        <div
+          class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h3 class="font-headline text-title-md text-primary">Results</h3>
+            <button type="button" onclick="openModal('result')"
+              class="font-label text-label-md text-secondary cursor-pointer">Manage</button>
+          </div>
+          <div id="mini_results" class="flex flex-col gap-2">
+            <p class="loading_text">Fetching...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- View All Modal -->
+  <div class="modal_overlay" id="viewModal">
+    <div class="modal_content scale-in">
+      <div class="px-6 py-4 bg-surface border-b border-outline-variant flex items-center justify-between">
+        <h3 id="modalTitle" class="font-headline text-title-lg text-primary">Manage Files</h3>
+        <button type="button" onclick="closeModal()" aria-label="Close modal"
+          class="p-1 rounded text-outline hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1">
+        <table class="full_table">
+          <thead>
+            <tr>
+              <th>Details</th>
+              <th>Uploader</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="modalTableBody"></tbody>
+        </table>
+      </div>
     </div>
+  </div>
 
-    <button class="fab" onclick="openUploadModal()" title="Upload New Material">
-        <i class="fa-solid fa-plus"></i>
-    </button>
-
-    <div class="modal_overlay" id="viewModal">
-        <div class="modal_content scale-in">
-            <div class="modal_header">
-                <h3 id="modalTitle">Manage Files</h3>
-                <i class="fa-solid fa-times close_modal" onclick="closeModal()"></i>
-            </div>
-            <div class="modal_body">
-                <table class="full_table">
-                    <thead><tr><th>Details</th><th>Uploader</th><th>Date</th><th>Action</th></tr></thead>
-                    <tbody id="modalTableBody"></tbody>
-                </table>
-            </div>
-        </div>
+  <!-- Upload Modal -->
+  <div class="modal_overlay" id="uploadModal">
+    <div class="modal_content scale-in" style="max-width: 520px; height: auto;">
+      <div class="px-6 py-4 bg-surface border-b border-outline-variant flex items-center justify-between">
+        <h3 class="font-headline text-title-lg text-primary">Upload Material / Announcement</h3>
+        <button type="button" onclick="closeModal()" aria-label="Close modal"
+          class="p-1 rounded text-outline hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto">
+        <form id="uploadForm" class="flex flex-col gap-3.5">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Title</span>
+            <input type="text" id="upTitle" required placeholder="e.g. Data Structure Unit 1"
+              class="rounded border border-outline-variant bg-surface px-3.5 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Category</span>
+            <select id="upCategory" class="rounded border border-outline-variant bg-surface px-3 py-2 text-body-md">
+              <option value="note">Notes</option>
+              <option value="ebook">E-Book</option>
+              <option value="pyq">PYQ</option>
+              <option value="notice">Class Notice (Dashboard)</option>
+              <option value="announcement">📢 Public Announcement (Website)</option>
+              <option value="assignment">Assignment</option>
+              <option value="result">Result / Marksheet</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Description</span>
+            <textarea id="upDesc" rows="3" placeholder="Details..."
+              class="rounded border border-outline-variant bg-surface px-3.5 py-2 text-body-md"></textarea>
+          </label>
+          <div>
+            <label class="font-label text-label-md text-on-surface block mb-1">File (Optional for Announcements)</label>
+            <input type="file" id="upFile" class="w-full text-body-sm">
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Or External / Google Drive Link (Optional)</span>
+            <input type="url" id="upFileUrl" placeholder="https://drive.google.com/..."
+              class="rounded border border-outline-variant bg-surface px-3.5 py-2 text-body-md">
+          </label>
+          <button type="submit"
+            class="w-full py-2.5 px-4 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg cursor-pointer">Upload
+            &amp; Publish</button>
+        </form>
+      </div>
     </div>
+  </div>
 
-    <div class="modal_overlay" id="uploadModal">
-        <div class="modal_content scale-in" style="height: auto; max-width: 500px;">
-            <div class="modal_header">
-                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload Material</h3>
-                <i class="fa-solid fa-times close_modal" onclick="closeModal()"></i>
-            </div>
-            <div class="modal_body">
-                <form id="uploadForm">
-                    <div style="margin-bottom:15px;">
-                        <label>Title</label>
-                        <input type="text" id="upTitle" required placeholder="e.g. Data Structure Unit 1" style="width:100%; padding:10px; margin-top:5px; border:1px solid #ddd; border-radius:5px;">
-                    </div>
-                    
-                    <div style="margin-bottom:15px;">
-                        <label>Category</label>
-                        <select id="upCategory" style="width:100%; padding:10px; margin-top:5px; border:1px solid #ddd; border-radius:5px;">
-                            <option value="note">Notes</option>
-                            <option value="ebook">E-Book</option>
-                            <option value="pyq">PYQ</option>
-                            <option value="notice">Class Notice (Dashboard)</option>
-                            <option value="announcement" style="color:red; font-weight:bold;">📢 Public Announcement (Website)</option> <option value="assignment">Assignment</option>
-                        </select>
-                    </div>
-
-                    <div style="margin-bottom:15px;">
-                        <label>Description</label>
-                        <textarea id="upDesc" rows="3" placeholder="Details..." style="width:100%; padding:10px; margin-top:5px; border:1px solid #ddd; border-radius:5px;"></textarea>
-                    </div>
-                    
-                    <div style="margin-bottom:20px;">
-                        <label>File (Optional for Announcements)</label>
-                        <input type="file" id="upFile" style="margin-top:5px; width: 100%;">
-                    </div>
-                    
-                    <button type="submit" style="background:var(--primary-green); color:white; border:none; padding:12px; border-radius:8px; width:100%; font-weight:600; cursor:pointer;">
-                        <i class="fa-solid fa-upload"></i> Upload
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <script src="../../js/navbar.js"></script>
-    <script type="module" src="../../js/dashboard.js"></script>
-
+  <script src="../../js/navbar.js"></script>
+  <script type="module" src="../../js/dashboard.js"></script>
 </body>
+
 </html>
